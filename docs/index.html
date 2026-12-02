@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexa — Dokumentasi Bahasa Pemrograman (.ngpk)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button id="mobile-menu-btn" class="icon-btn mobile-only" type="button" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <a href="#pengenalan" class="wordmark">
+          <span class="dot"></span>
+          <span>nexa</span>
+          <span class="ext">.ngpk</span>
+        </a>
+        <nav class="top-links desktop-only">
+          <a href="#pengenalan" class="active">Dokumentasi</a>
+          <a href="#kamus-lengkap">Referensi Sintaks</a>
+          <a href="https://github.com/ucup1127/nexa-lang" target="_blank" rel="noreferrer">GitHub</a>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <div class="search-box">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="doc-search" placeholder="Cari sintaks..." autocomplete="off" />
+          <kbd class="shortcut-hint">/</kbd>
+        </div>
+        <a href="../playground/index.html" class="cta-link">Playground</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <!-- Left Sidebar -->
+    <aside id="left-sidebar" class="left-sidebar">
+      <div class="sidebar-group">
+        <h4>Mulai</h4>
+        <ul>
+          <li><a href="#pengenalan" class="side-link active">Pengenalan</a></li>
+          <li><a href="#instalasi" class="side-link">Instalasi & CLI</a></li>
+          <li><a href="#arsitektur" class="side-link">Cara Kerja Compiler</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <h4>Dasar Bahasa</h4>
+        <ul>
+          <li><a href="#variabel" class="side-link">Variabel & Konstanta</a></li>
+          <li><a href="#percabangan" class="side-link">Percabangan</a></li>
+          <li><a href="#perulangan" class="side-link">Perulangan</a></li>
+          <li><a href="#fungsi" class="side-link">Fungsi</a></li>
+          <li><a href="#async-error" class="side-link">Async & Error Handling</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <h4>Penerapan</h4>
+        <ul>
+          <li><a href="#web-dom" class="side-link">Manipulasi DOM Web</a></li>
+          <li><a href="#backend-api" class="side-link">Server API Express</a></li>
+          <li><a href="#kamus-lengkap" class="side-link">Kamus Sintaks</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Article -->
+    <main class="doc-article">
+      <section id="pengenalan" class="article-section">
+        <div class="meta-line">v0.1.0 &middot; Spesifikasi Bahasa</div>
+        <h1>Pengenalan Nexa</h1>
+        <p class="subtitle">
+          Bahasa pemrograman berbasis JavaScript dengan sintaks dialek Ngapak Gen Z. Dikompilasi melalui <em>Abstract Syntax Tree (AST)</em> menjadi JavaScript murni tanpa beban saat eksekusi.
+        </p>
+
+        <p>
+          Nexa dirancang agar penulisan logika pemrograman terasa lebih lugas dan akrab, sambil tetap mempertahankan kompatibilitas penuh dengan seluruh modul Node.js maupun API browser modern.
+        </p>
+
+        <div class="note-box">
+          <span class="note-label">Catatan Teknis</span>
+          <p>File berekstensi <code>.ngpk</code> diterjemahkan secara statis ke JavaScript standar sebelum dijalankan, sehingga kecepatannya setara dengan eksekusi V8 engine bawaan.</p>
+        </div>
+      </section>
+
+      <section id="instalasi" class="article-section">
+        <h2>Instalasi & CLI</h2>
+        <p>
+          Nexa berjalan di atas lingkungan <strong>Node.js v18+</strong>. Kamu dapat mengeksekusi berkas secara langsung lewat <code>npx</code> maupun memasangnya secara lokal dari repositori.
+        </p>
+
+        <div class="code-card">
+          <div class="code-meta">
+            <span>bash</span>
+            <button class="copy-trigger" type="button">Salin</button>
+          </div>
+          <pre><code># Menjalankan berkas secara langsung
+npx nexa-lang run halo.ngpk
+
+# Mengompilasi menjadi berkas JavaScript (.js)
+npx nexa-lang build halo.ngpk</code></pre>
+        </div>
+      </section>
+
+      <section id="arsitektur" class="article-section">
+        <h2>Cara Kerja Compiler</h2>
+        <p>
+          Untuk menghindari kesalahan penggantian kata pada teks maupun properti objek, proses kompilasi dibagi menjadi dua tahap berurutan:
+        </p>
+        <ul class="clean-list">
+          <li><strong>Token Pre-pass:</strong> Memisahkan komentar dan <em>string literal</em> agar isi teks tidak berubah, lalu memetakan kata kunci struktural.</li>
+          <li><strong>Babel AST Traversal:</strong> Membentuk pohon sintaks abstrak untuk memastikan identifier seperti <code>spill</code> atau <code>yoi</code> hanya diubah pada konteks referensi variabel/nilai, bukan pada properti objek seperti <code>data.yoi</code>.</li>
+        </ul>
+      </section>
+
+      <section id="variabel" class="article-section">
+        <h2>Variabel & Konstanta</h2>
+        <p>
+          Gunakan <code>kiye</code> untuk mendeklarasikan variabel yang nilainya dapat diperbarui, dan <code>aja_diubah</code> untuk nilai tetap.
+        </p>
+
+        <div class="code-card">
+          <div class="code-meta">
+            <span>variabel.ngpk</span>
+            <button class="copy-trigger" type="button">Salin</button>
+          </div>
+          <pre><code>aja_diubah kota = "Purwokerto";
+kiye jumlahKopi = 1;
+jumlahKopi = 2;
+
+kiye aktif = yoi;       // true
+kiye libur = ora;       // false
+kiye kosong = zonk;     // null
+kiye belumAda = mbuh;   // undefined
+
+spill("Kota:", kota, "| Kopi:", jumlahKopi);</code></pre>
+        </div>
+      </section>
+
+      <section id="percabangan" class="article-section">
+        <h2>Percabangan</h2>
+        <p>
+          Alur logika kondisional ditulis menggunakan <code>mbok</code>, <code>mbok_maning</code>, dan <code>ya_wis</code> sebagai padanan <code>if</code>, <code>else if</code>, dan <code>else</code>.
+        </p>
+
+        <div class="code-card">
+          <div class="code-meta">
+            <span>kondisi.ngpk</span>
+            <button class="copy-trigger" type="button">Salin</button>
+          </div>
+          <pre><code>kiye saldo = 15000;
+
+mbok (saldo >= 25000) {
+  spill("Gas pesen kopi karo mendoan sepiring.");
+} mbok_maning (saldo >= 10000) {
+  spill("Cukup nggo es kopi tok kiye.");
+} ya_wis {
+  spill("Zonk bre, balik bae wis.");
+}</code></pre>
+        </div>
+      </section>
+
+      <section id="perulangan" class="article-section">
+        <h2>Perulangan</h2>
+        <p>
+          Gunakan <code>muter</code> untuk iterasi terhitung (<code>for</code>) dan <code>selagine</code> untuk iterasi berbasis kondisi (<code>while</code>). Kontrol alur menggunakan <code>gas_terus</code> dan <code>mandeg</code>.
+        </p>
+
+        <div class="code-card">
+          <div class="code-meta">
+            <span>perulangan.ngpk</span>
+            <button class="copy-trigger" type="button">Salin</button>
+          </div>
+          <pre><code>aja_diubah menu = ["Mendoan", "Dage", "Kopi Tubruk", "Es Teh"];
+
+muter (kiye i = 0; i < menu.length; i++) {
+  mbok (menu[i] == "Dage") {
+    gas_terus;
+  }
+  mbok (menu[i] == "Es Teh") {
+    mandeg;
+  }
+  spill("Menu pilihan:", menu[i]);
+}</code></pre>
+        </div>
+      </section>
+
+      <section id="fungsi" class="article-section">
+        <h2>Fungsi</h2>
+        <p>
+          Deklarasi blok fungsi memakai kata kunci <code>gasken</code> dan pengembalian nilai memakai <code>balikke</code>.
+        </p>
+
+        <div class="code-card">
+          <div class="code-meta">
+            <span>fungsi.ngpk</span>
+            <button class="copy-trigger" type="button">Salin</button>
+          </div>
+          <pre><code>gasken hitungTotal(harga, jumlah) {
+  aja_diubah total = harga * jumlah;
+  balikke total;
+}
+
+aja_diubah bayar = hitungTotal(5000, 3);
+spill("Total bayar: Rp" + bayar);</code></pre>
+        </div>
+      </section>
+
+      <section id="async-error" class="article-section">
+        <h2>Async & Error Handling</h2>
+        <p>
+          Operasi asinkronus dan penanganan pengecualian didukung penuh melalui <code>sambi</code>, <code>enteni</code>, <code>jajal</code>, dan <code>ketangkep</code>.
+        </p>
+
+        <div class="code-card">
+          <div class="code-meta">
+            <span>async.ngpk</span>
+            <button class="copy-trigger" type="button">Salin</button>
+          </div>
+          <pre><code>sambi gasken ambilData(url) {
+  jajal {
+    aja_diubah respon = enteni fetch(url);
+    aja_diubah data = enteni respon.json();
+    spill("Data ketemu:", data);
+  } ketangkep (err) {
+    spill("Gagal njukut data:", err.message);
+  }
+}</code></pre>
+        </div>
+      </section>
+
+      <section id="web-dom" class="article-section">
+        <h2>Manipulasi DOM Web</h2>
+        <p>
+          Kompilasi berkas <code>.ngpk</code> menjadi <code>.js</code> menggunakan perintah <code>nexa build</code>, lalu muat langsung di halaman HTML.
+        </p>
+
+        <div class="code-card">
+          <div class="code-meta">
+            <span>app.ngpk</span>
+            <button class="copy-trigger" type="button">Salin</button>
+          </div>
+          <pre><code>aja_diubah tombol = document.querySelector("#btn-order");
+aja_diubah statusTeks = document.querySelector("#status");
+
+tombol.addEventListener("click", gasken() {
+  statusTeks.textContent = "Pesanan wis mlebu dapur bre.";
+});</code></pre>
+        </div>
+      </section>
+
+      <section id="backend-api" class="article-section">
+        <h2>Server API Express</h2>
+        <p>
+          Seluruh paket dari <code>node_modules</code> dapat langsung diimpor ke dalam proyek Nexa.
+        </p>
+
+        <div class="code-card">
+          <div class="code-meta">
+            <span>server.ngpk</span>
+            <button class="copy-trigger" type="button">Salin</button>
+          </div>
+          <pre><code>aja_diubah express = require("express");
+aja_diubah app = express();
+
+app.get("/api/salam", gasken(req, res) {
+  res.json({
+    sukses: yoi,
+    pesen: "Halo sekang server Nexa Purwokerto"
+  });
+});
+
+app.listen(3000, gasken() {
+  spill("Server mlaku nang port 3000");
+});</code></pre>
+        </div>
+      </section>
+
+      <section id="kamus-lengkap" class="article-section">
+        <h2>Kamus Sintaks</h2>
+        <p>Daftar lengkap pemetaan kata kunci Nexa ke spesifikasi ECMAScript standar.</p>
+
+        <div class="table-container">
+          <table class="minimal-table">
+            <thead>
+              <tr>
+                <th>Nexa</th>
+                <th>JavaScript</th>
+                <th>Fungsi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>kiye</code></td><td><code>let</code></td><td>Deklarasi variabel lokal</td></tr>
+              <tr><td><code>aja_diubah</code></td><td><code>const</code></td><td>Deklarasi konstanta</td></tr>
+              <tr><td><code>mbok</code></td><td><code>if</code></td><td>Kondisi percabangan utama</td></tr>
+              <tr><td><code>mbok_maning</code></td><td><code>else if</code></td><td>Kondisi cabang alternatif</td></tr>
+              <tr><td><code>ya_wis</code></td><td><code>else</code></td><td>Kondisi cabang bawaan</td></tr>
+              <tr><td><code>muter</code></td><td><code>for</code></td><td>Perulangan terhitung</td></tr>
+              <tr><td><code>selagine</code></td><td><code>while</code></td><td>Perulangan bersyarat</td></tr>
+              <tr><td><code>mandeg</code></td><td><code>break</code></td><td>Hentikan perulangan</td></tr>
+              <tr><td><code>gas_terus</code></td><td><code>continue</code></td><td>Lanjut ke iterasi berikutnya</td></tr>
+              <tr><td><code>gasken</code></td><td><code>function</code></td><td>Deklarasi fungsi</td></tr>
+              <tr><td><code>balikke</code></td><td><code>return</code></td><td>Kembalikan nilai fungsi</td></tr>
+              <tr><td><code>spill</code></td><td><code>console.log</code></td><td>Cetak keluaran ke konsol</td></tr>
+              <tr><td><code>yoi</code> / <code>ora</code></td><td><code>true</code> / <code>false</code></td><td>Nilai boolean</td></tr>
+              <tr><td><code>zonk</code> / <code>mbuh</code></td><td><code>null</code> / <code>undefined</code></td><td>Nilai kosong atau tak terdefinisi</td></tr>
+              <tr><td><code>jajal</code> / <code>ketangkep</code></td><td><code>try</code> / <code>catch</code></td><td>Penanganan eksepsi</td></tr>
+              <tr><td><code>sambi</code> / <code>enteni</code></td><td><code>async</code> / <code>await</code></td><td>Eksekusi asinkronus</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="article-footer">
+        <span>Nexa Language &mdash; Lisensi MIT</span>
+        <a href="../playground/index.html">Buka Playground &rarr;</a>
+      </footer>
+    </main>
+
+    <!-- Right Table of Contents -->
+    <aside class="right-toc desktop-only" aria-label="Daftar isi halaman ini">
+      <p class="toc-heading">Di halaman ini</p>
+      <ul id="toc-list"></ul>
+    </aside>
+  </div>
+
+  <script src="docs.js"></script>
+</body>
+</html>

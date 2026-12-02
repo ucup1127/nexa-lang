@@ -1,0 +1,17 @@
+aja_diubah tempat = "Warkop Sumringah";
+kiye duit = 25000;
+
+gasken cekStatus(saldo) {
+    mbok (saldo >= 20000) {
+        balikke "Aman pol, gas pesen kopi karo mendoan!";
+    } ya_wis {
+        balikke "Mepet banget duite bre.";
+    }
+}
+
+spill("Lokasi: " + tempat);
+spill("Status: " + cekStatus(duit));
+
+muter (kiye i = 1; i <= 3; i++) {
+    spill("Nyruput kopi ke-" + i);
+}

@@ -3,82 +3,128 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nexa Playground — Bahasa Pemrograman Ngapak Gen Z (.ngpk)</title>
+  <title>Nexa Playground — Sandbox (.ngpk)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Top Bar -->
   <header class="topbar">
-    <div class="brand">
-      <span class="brand-badge">.ngpk</span>
-      <h1>NEXA PLAYGROUND</h1>
+    <div class="topbar-left">
+      <a href="../docs/index.html" class="brand" title="Kembali ke Dokumentasi">
+        <span class="status-dot"></span>
+        <span class="brand-name">nexa</span>
+        <span class="brand-sub">/ playground</span>
+      </a>
+
+      <span class="divider"></span>
+
+      <div class="select-wrapper">
+        <label for="preset-select" class="sr-only">Pilih Contoh</label>
+        <select id="preset-select" class="minimal-select">
+          <option value="nongkrong">nongkrong.ngpk</option>
+          <option value="looping">perulangan.ngpk</option>
+          <option value="objek">objek_aman.ngpk</option>
+          <option value="error">simulasi_error.ngpk</option>
+        </select>
+      </div>
     </div>
 
-    <div class="toolbar">
-      <label for="preset-select" class="sr-only">Pilih Contoh Kode</label>
-      <select id="preset-select" class="control-select" title="Contoh Kode">
-        <option value="nongkrong">Contoh 1: Nongkrong & Dompet</option>
-        <option value="looping">Contoh 2: Perulangan & Array</option>
-        <option value="objek">Contoh 3: Objek & Anti-Bentrok</option>
-        <option value="error">Contoh 4: Tes Error Ngapak</option>
-      </select>
-
-      <button id="btn-toggle-js" class="btn btn-secondary" type="button">
-        Lihat Output JS
+    <div class="topbar-right">
+      <button id="btn-cheatsheet" class="ghost-btn" type="button">
+        Sintaks
       </button>
-
-      <button id="btn-run" class="btn btn-primary" type="button">
-        GASKEN (Ctrl+Enter)
+      <a href="../docs/index.html" class="ghost-btn desktop-only">
+        Docs
+      </a>
+      <button id="btn-run" class="run-btn" type="button">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <span>Jalankan</span>
+        <kbd>Ctrl+↵</kbd>
       </button>
     </div>
   </header>
 
-  <main class="workspace">
-    <!-- Panel Editor Kode Nexa -->
-    <section class="pane editor-pane">
-      <div class="pane-header">
-        <span class="pane-title">EDITOR — main.ngpk</span>
-        <span id="cursor-pos" class="pane-meta">Baris 1, Kolom 1</span>
+  <!-- Collapsible Quick Reference Bar -->
+  <div id="cheatsheet-drawer" class="cheatsheet-drawer hidden">
+    <div class="cheatsheet-inner">
+      <span class="cheat-label">Klik nggo nyisipna:</span>
+      <div class="cheat-chips">
+        <button type="button" class="chip" data-insert="kiye "><code>kiye</code> <span>let</span></button>
+        <button type="button" class="chip" data-insert="aja_diubah "><code>aja_diubah</code> <span>const</span></button>
+        <button type="button" class="chip" data-insert="mbok () {\n  \n}"><code>mbok</code> <span>if</span></button>
+        <button type="button" class="chip" data-insert="ya_wis {\n  \n}"><code>ya_wis</code> <span>else</span></button>
+        <button type="button" class="chip" data-insert="muter (kiye i = 0; i < 5; i++) {\n  \n}"><code>muter</code> <span>for</span></button>
+        <button type="button" class="chip" data-insert="gasken namaFungsi() {\n  \n}"><code>gasken</code> <span>function</span></button>
+        <button type="button" class="chip" data-insert="balikke "><code>balikke</code> <span>return</span></button>
+        <button type="button" class="chip" data-insert='spill("");'><code>spill()</code> <span>log</span></button>
+        <button type="button" class="chip" data-insert="yoi"><code>yoi</code> <span>true</span></button>
+        <button type="button" class="chip" data-insert="ora"><code>ora</code> <span>false</span></button>
       </div>
-      <div class="editor-wrapper">
-        <div id="line-numbers" class="line-numbers" aria-hidden="true">1</div>
+    </div>
+  </div>
+
+  <!-- Main Split Workspace -->
+  <main class="workspace">
+    <!-- Left: Editor -->
+    <section class="pane editor-pane">
+      <div class="pane-bar">
+        <div class="tab active">
+          <span class="file-dot"></span>
+          <span id="active-filename">nongkrong.ngpk</span>
+        </div>
+        <button id="btn-format" class="subtle-action" type="button" title="Reset contoh kode">
+          Reset
+        </button>
+      </div>
+
+      <div class="editor-container">
+        <div id="line-numbers" class="gutter" aria-hidden="true">1</div>
         <textarea
           id="code-editor"
-          class="code-input"
+          class="editor-textarea"
           spellcheck="false"
           autocomplete="off"
           autocapitalize="off"
-          placeholder="Tulis kode Nexa (.ngpk) nang kene bre..."
+          placeholder="// Tulis kode Nexa nang kene..."
         ></textarea>
       </div>
     </section>
 
-    <!-- Panel Output Konsol & Transpiled JS -->
+    <!-- Right: Console & Compiled JS -->
     <section class="pane output-pane">
-      <div class="pane-header">
-        <span id="output-title" class="pane-title">KONSOL OUTPUT</span>
-        <button id="btn-clear" class="btn-text" type="button">Resiki</button>
+      <div class="pane-bar">
+        <div class="tab-group" role="tablist">
+          <button id="tab-console" class="tab active" type="button" role="tab" aria-selected="true">
+            Konsol
+          </button>
+          <button id="tab-js" class="tab" type="button" role="tab" aria-selected="false">
+            Hasil JS
+          </button>
+        </div>
+        <button id="btn-clear" class="subtle-action" type="button">
+          Bersihkan
+        </button>
       </div>
 
-      <!-- Tampilan Output Konsol -->
-      <div id="console-output" class="console-box" role="log" aria-live="polite">
-        <div class="log-system">Siap nglakokna kode Nexa. Klik "GASKEN" utawa pencet Ctrl+Enter.</div>
-      </div>
-
-      <!-- Tampilan Hasil Transpile JS (Tersembunyi secara default) -->
-      <pre id="js-preview" class="js-preview hidden"></pre>
+      <div id="console-output" class="console-view" role="log" aria-live="polite"></div>
+      <pre id="js-preview" class="js-view hidden"></pre>
     </section>
   </main>
 
-  <footer class="bottombar">
-    <div class="cheatsheet">
-      <span><strong>kiye</strong> = let</span>
-      <span><strong>aja_diubah</strong> = const</span>
-      <span><strong>mbok / ya_wis</strong> = if / else</span>
-      <span><strong>muter</strong> = for</span>
-      <span><strong>gasken</strong> = function</span>
-      <span><strong>balikke</strong> = return</span>
-      <span><strong>spill</strong> = console.log</span>
-      <span><strong>yoi / ora</strong> = true / false</span>
+  <!-- Minimal Status Bar -->
+  <footer class="statusbar">
+    <div class="status-left">
+      <span id="exec-status" class="status-item">Siap</span>
+    </div>
+    <div class="status-right">
+      <span id="cursor-pos" class="status-item">Ln 1, Col 1</span>
+      <span class="status-item">UTF-8</span>
+      <span class="status-item">Nexa v0.1.0</span>
     </div>
   </footer>
 

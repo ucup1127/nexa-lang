@@ -1,6 +1,8 @@
-// === 1. CONTOH KODE PRESET ===
+// === 1. PRESET KODE ===
 const PRESETS = {
-  nongkrong: `// Simulasi nongkrong nganggo Nexa (.ngpk)
+  nongkrong: {
+    filename: "nongkrong.ngpk",
+    code: `// Simulasi nongkrong nganggo Nexa (.ngpk)
 aja_diubah tempat = "Warkop Sumringah";
 kiye duit = 25000;
 
@@ -14,41 +16,51 @@ gasken cekStatus(saldo) {
   }
 }
 
-spill("Lokasi: " + tempat);
-spill("Status: " + cekStatus(duit));`,
+spill("Lokasi:", tempat);
+spill("Status:", cekStatus(duit));`
+  },
 
-  looping: `// Perulangan & Array nganggo Nexa
+  looping: {
+    filename: "perulangan.ngpk",
+    code: `// Perulangan & Array nganggo Nexa
 aja_diubah menuWajib = ["Mendoan Anget", "Americano", "Es Teh Manis", "Dage Goreng"];
 
-spill("=== Daftar Menu Tongkrongan ===");
+spill("Daftar Menu Tongkrongan:");
 
 muter (kiye i = 0; i < menuWajib.length; i++) {
   mbok (menuWajib[i] == "Mendoan Anget") {
-    spill((i + 1) + ". " + menuWajib[i] + " -> Menu wajib kiye, yoi banget!");
+    spill((i + 1) + ". " + menuWajib[i] + " -> Wajib pesen!");
     gas_terus;
   }
   spill((i + 1) + ". " + menuWajib[i]);
-}`,
+}`
+  },
 
-  objek: `// Bukti aman sekang tabrakan nama properti objek
+  objek: {
+    filename: "objek_aman.ngpk",
+    code: `// Aman sekang bentrok properti objek
 aja_diubah bot = {
   yoi: "Status Aktif",
   spill: gasken(pesen) {
-    spill("[BOT LOG]: " + pesen);
+    spill("[BOT]:", pesen);
   }
 };
 
-bot.spill(bot.yoi);`,
+bot.spill(bot.yoi);`
+  },
 
-  error: `// Jajal error: ngubah variabel 'aja_diubah'
+  error: {
+    filename: "simulasi_error.ngpk",
+    code: `// Simulasi error Ngapak Gen Z
 aja_diubah kota = "Purwokerto";
-spill("Kota asal: " + kota);
+spill("Kota asal:", kota);
 
-// Baris nang ngisor kiye bakal memicu error Ngapak:
+// Baris nang ngisor kiye sengaja salah:
 kota = "Banyumas";`
+  }
 };
 
-// === 2. ENGINE TRANSPILER NEXA -> JAVASCRIPT ===
+// === 2. TRANSPILER NEXA -> JS ===
 const STRUCTURAL_KEYWORDS = {
   aja_diubah: "const",
   kiye: "let",
@@ -76,7 +88,6 @@ const VALUE_KEYWORDS = {
 };
 
 function transpileNexa(sourceCode) {
-  // Pisahkan string literal dan komentar agar tidak ikut ter-replace
   const tokenRegex = /(`[\s\S]*?`|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\/.*$|\/\*[\s\S]*?\*\/)/gm;
 
   return sourceCode
@@ -85,14 +96,11 @@ function transpileNexa(sourceCode) {
       if (index % 2 === 1) return part;
 
       let segment = part;
-
-      // Ganti kata kunci struktural (abaikan setelah titik atau sebelum titik dua)
       for (const [ngapakWord, jsWord] of Object.entries(STRUCTURAL_KEYWORDS)) {
         const regex = new RegExp(`(?<!\\.)\\b${ngapakWord}\\b(?!\\s*:)`, "g");
         segment = segment.replace(regex, jsWord);
       }
 
-      // Ganti kata kunci nilai/fungsi (abaikan jika menjadi properti objek atau key objek)
       for (const [ngapakWord, jsWord] of Object.entries(VALUE_KEYWORDS)) {
         const regex = new RegExp(`(?<!\\.)\\b${ngapakWord}\\b(?!\\s*:)`, "g");
         segment = segment.replace(regex, jsWord);
@@ -103,7 +111,7 @@ function transpileNexa(sourceCode) {
     .join("");
 }
 
-// === 3. PENERJEMAH PESAN ERROR NGAPAK GEN Z ===
+// === 3. FORMATTER ERROR NGAPAK ===
 function formatNgapakError(error) {
   if (!(error instanceof Error)) {
     return `Waduh ana error misterius kiye bre: ${String(error)}`;
@@ -136,19 +144,22 @@ function formatNgapakError(error) {
   return `Error pas mlaku: ${msg}`;
 }
 
-// === 4. INISIALISASI DOM & INTERAKSI UI ===
+// === 4. DOM & INTERAKSI ===
 const editor = document.getElementById("code-editor");
 const lineNumbers = document.getElementById("line-numbers");
 const cursorPos = document.getElementById("cursor-pos");
+const execStatus = document.getElementById("exec-status");
+const activeFilename = document.getElementById("active-filename");
 const consoleOutput = document.getElementById("console-output");
 const jsPreview = document.getElementById("js-preview");
-const outputTitle = document.getElementById("output-title");
 const presetSelect = document.getElementById("preset-select");
 const btnRun = document.getElementById("btn-run");
 const btnClear = document.getElementById("btn-clear");
-const btnToggleJs = document.getElementById("btn-toggle-js");
-
-let showingJs = false;
+const btnFormat = document.getElementById("btn-format");
+const btnCheatsheet = document.getElementById("btn-cheatsheet");
+const cheatsheetDrawer = document.getElementById("cheatsheet-drawer");
+const tabConsole = document.getElementById("tab-console");
+const tabJs = document.getElementById("tab-js");
 
 function updateLineNumbers() {
   const lines = editor.value.split("\n").length;
@@ -156,19 +167,9 @@ function updateLineNumbers() {
 }
 
 function updateCursorPosition() {
-  const textBeforeCursor = editor.value.substring(0, editor.selectionStart);
-  const lines = textBeforeCursor.split("\n");
-  const currentLine = lines.length;
-  const currentCol = lines[lines.length - 1].length + 1;
-  cursorPos.textContent = `Baris ${currentLine}, Kolom ${currentCol}`;
-}
-
-function appendLog(text, type = "normal") {
-  const div = document.createElement("div");
-  div.className = type === "error" ? "log-error" : type === "system" ? "log-line log-system" : "log-line";
-  div.textContent = text;
-  consoleOutput.appendChild(div);
-  consoleOutput.scrollTop = consoleOutput.scrollHeight;
+  const before = editor.value.substring(0, editor.selectionStart);
+  const lines = before.split("\n");
+  cursorPos.textContent = `Ln ${lines.length}, Col ${lines[lines.length - 1].length + 1}`;
 }
 
 function formatValue(val) {
@@ -182,63 +183,109 @@ function formatValue(val) {
   return String(val);
 }
 
-function executeNexaCode() {
-  // Jika sedang melihat preview JS, kembalikan ke tampilan konsol
-  if (showingJs) {
-    toggleOutputView();
+function appendLog(text, type = "log") {
+  if (type === "error") {
+    const errDiv = document.createElement("div");
+    errDiv.className = "log-error-box";
+    errDiv.textContent = text;
+    consoleOutput.appendChild(errDiv);
+  } else if (type === "muted") {
+    const mutedDiv = document.createElement("div");
+    mutedDiv.className = "log-muted";
+    mutedDiv.textContent = text;
+    consoleOutput.appendChild(mutedDiv);
+  } else {
+    const row = document.createElement("div");
+    row.className = "log-entry";
+
+    const prefix = document.createElement("span");
+    prefix.className = "log-prefix";
+    prefix.textContent = "›";
+
+    const content = document.createElement("span");
+    content.textContent = text;
+
+    row.appendChild(prefix);
+    row.appendChild(content);
+    consoleOutput.appendChild(row);
   }
 
-  consoleOutput.innerHTML = "";
-  const source = editor.value;
+  consoleOutput.scrollTop = consoleOutput.scrollHeight;
+}
 
+function switchTab(target) {
+  if (target === "js") {
+    jsPreview.textContent = transpileNexa(editor.value);
+    consoleOutput.classList.add("hidden");
+    jsPreview.classList.remove("hidden");
+    tabConsole.classList.remove("active");
+    tabJs.classList.add("active");
+  } else {
+    jsPreview.classList.add("hidden");
+    consoleOutput.classList.remove("hidden");
+    tabJs.classList.remove("active");
+    tabConsole.classList.add("active");
+  }
+}
+
+function executeNexaCode() {
+  switchTab("console");
+  consoleOutput.innerHTML = "";
+
+  const source = editor.value;
   if (!source.trim()) {
-    appendLog("Editore esih kosong bre, diisi kode disit!", "system");
+    appendLog("Editor kosong.", "muted");
+    execStatus.textContent = "Kosong";
     return;
   }
+
+  const startTime = performance.now();
 
   try {
     const compiledJs = transpileNexa(source);
     jsPreview.textContent = compiledJs;
 
-    // Sandbox console kustom untuk menangkap output spill()
     const customConsole = {
       log: (...args) => appendLog(args.map(formatValue).join(" ")),
-      warn: (...args) => appendLog("[PERINGATAN] " + args.map(formatValue).join(" ")),
-      error: (...args) => appendLog("[ERROR] " + args.map(formatValue).join(" "), "error")
+      warn: (...args) => appendLog("[WARN] " + args.map(formatValue).join(" ")),
+      error: (...args) => appendLog(args.map(formatValue).join(" "), "error")
     };
 
     const runFn = new Function("console", compiledJs);
     runFn(customConsole);
 
+    const elapsed = (performance.now() - startTime).toFixed(1);
+    execStatus.textContent = `Sukses (${elapsed} ms)`;
+
     if (consoleOutput.children.length === 0) {
-      appendLog("Kode sukses mlaku tanpa output (aja kelalen nganggo 'spill()' nek pengin nampilna hasil).", "system");
+      appendLog("Selesai tanpa output konsol.", "muted");
     }
   } catch (err) {
-    appendLog(`[NEXA ERROR] ${formatNgapakError(err)}`, "error");
+    appendLog(formatNgapakError(err), "error");
+    execStatus.textContent = "Error";
   }
 }
 
-function toggleOutputView() {
-  showingJs = !showingJs;
-  if (showingJs) {
-    jsPreview.textContent = transpileNexa(editor.value);
-    consoleOutput.classList.add("hidden");
-    jsPreview.classList.remove("hidden");
-    outputTitle.textContent = "HASIL TRANSPILE JAVASCRIPT (.js)";
-    btnToggleJs.textContent = "Bali maring Konsol";
-  } else {
-    jsPreview.classList.add("hidden");
-    consoleOutput.classList.remove("hidden");
-    outputTitle.textContent = "KONSOL OUTPUT";
-    btnToggleJs.textContent = "Lihat Output JS";
-  }
-}
+// Insert snippet at cursor from quick reference chips
+document.querySelectorAll(".chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    const snippet = chip.getAttribute("data-insert").replace(/\\n/g, "\n");
+    const start = editor.selectionStart;
+    const end = editor.selectionEnd;
+
+    editor.value = editor.value.substring(0, start) + snippet + editor.value.substring(end);
+    editor.focus();
+    editor.selectionStart = editor.selectionEnd = start + snippet.length;
+    updateLineNumbers();
+    updateCursorPosition();
+  });
+});
 
 // Event Listeners
 editor.addEventListener("input", () => {
   updateLineNumbers();
   updateCursorPosition();
-  if (showingJs) {
+  if (!jsPreview.classList.contains("hidden")) {
     jsPreview.textContent = transpileNexa(editor.value);
   }
 });
@@ -250,7 +297,6 @@ editor.addEventListener("scroll", () => {
 editor.addEventListener("click", updateCursorPosition);
 editor.addEventListener("keyup", updateCursorPosition);
 
-// Dukungan tombol Tab & Ctrl+Enter di dalam textarea
 editor.addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
     e.preventDefault();
@@ -270,23 +316,38 @@ editor.addEventListener("keydown", (e) => {
 });
 
 presetSelect.addEventListener("change", (e) => {
-  const selected = e.target.value;
-  if (PRESETS[selected]) {
-    editor.value = PRESETS[selected];
-    updateLineNumbers();
-    updateCursorPosition();
-    executeNexaCode();
-  }
+  const preset = PRESETS[e.target.value];
+  if (!preset) return;
+  activeFilename.textContent = preset.filename;
+  editor.value = preset.code;
+  updateLineNumbers();
+  updateCursorPosition();
+  executeNexaCode();
 });
 
+btnFormat.addEventListener("click", () => {
+  const preset = PRESETS[presetSelect.value];
+  if (!preset) return;
+  editor.value = preset.code;
+  updateLineNumbers();
+  updateCursorPosition();
+  executeNexaCode();
+});
+
+btnCheatsheet.addEventListener("click", () => {
+  cheatsheetDrawer.classList.toggle("hidden");
+  btnCheatsheet.classList.toggle("active");
+});
+
+tabConsole.addEventListener("click", () => switchTab("console"));
+tabJs.addEventListener("click", () => switchTab("js"));
 btnRun.addEventListener("click", executeNexaCode);
-btnToggleJs.addEventListener("click", toggleOutputView);
 btnClear.addEventListener("click", () => {
   consoleOutput.innerHTML = "";
-  appendLog("Konsol wis resik.", "system");
+  appendLog("Konsol dibersihkan.", "muted");
 });
 
-// Muat preset pertama saat halaman dibuka
-editor.value = PRESETS.nongkrong;
+// Load initial preset
+editor.value = PRESETS.nongkrong.code;
 updateLineNumbers();
 executeNexaCode();

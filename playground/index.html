@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Nexa Playground — Sandbox (.ngpk)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,15 +33,12 @@
     </div>
 
     <div class="topbar-right">
-      <button id="btn-cheatsheet" class="ghost-btn" type="button">
-        Sintaks
-      </button>
-      <a href="../docs/index.html" class="ghost-btn desktop-only">
-        Docs
-      </a>
-      <button id="btn-run" class="run-btn" type="button">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+      <button id="btn-cheatsheet" class="ghost-btn" type="button" title="Kamus Singkat">Sintaks</button>
+      <button id="btn-share" class="ghost-btn" type="button" title="Salin tautan kode ini">Bagikan</button>
+      <a href="/docs/" class="ghost-btn desktop-only">Docs</a>
+      <button id="btn-run" class="run-btn" type="button" title="Jalankan Kode (Ctrl + Enter)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <polygon points="6 4 20 12 6 20 6 4"></polygon>
         </svg>
         <span>Jalankan</span>
         <kbd>Ctrl+↵</kbd>

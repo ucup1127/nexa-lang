@@ -25,3 +25,4 @@ export function runNexa(sourceCode: string, filename = "program.ngpk"): void {
     process.exit(1);
   }
 }
+export { startRepl } from "./repl";

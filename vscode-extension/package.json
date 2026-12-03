@@ -2,8 +2,9 @@
   "name": "nexa-lang",
   "displayName": "Nexa (.ngpk) — Bahasa Pemrograman Ngapak",
   "description": "Syntax highlighting, auto-closing brackets, dan code snippets untuk bahasa pemrograman Nexa (.ngpk).",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "ucup1127",
+  "icon": "icons/logo.png",
   "repository": {
     "type": "git",
     "url": "https://github.com/ucup1127/nexa-lang.git"

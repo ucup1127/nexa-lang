@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexa (.ngpk) — Bahasa Pemrograman Ngapak Gen Z</title>
+  <meta name="description" content="Bahasa pemrograman modern berbasis JavaScript dengan sintaks dialek Ngapak Gen Z. Zero runtime overhead, AST-powered compiler." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <span class="dot"></span>
+        <span>nexa</span>
+        <span class="ext">.ngpk</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/docs/">Dokumentasi</a>
+        <a href="/playground/">Playground</a>
+        <a href="https://github.com/ucup1127/nexa-lang" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="version-line">v0.1.1 &middot; Tersedia di npm</div>
+          <h1>Ngoding JavaScript nganggo basa Ngapak Gen Z.</h1>
+          <p class="lead">
+            Sintaks lugas kaya obrolan tongkrongan, dikompilasi nganggo Babel AST dadi JavaScript murni tanpa beban tambahan pas mlaku.
+          </p>
+
+          <div class="actions">
+            <a href="/playground/" class="btn-primary">Jajal nang Playground</a>
+            <a href="/docs/" class="btn-secondary">Waca Dokumentasi</a>
+          </div>
+
+          <div class="cli-box">
+            <span class="prompt">$</span>
+            <code id="cli-cmd">npx nexa-lang@latest run halo.ngpk</code>
+            <button id="btn-copy-cli" class="copy-btn" type="button" aria-label="Salin perintah CLI">
+              Salin
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Code Comparison -->
+        <div class="hero-preview">
+          <div class="code-window">
+            <div class="window-bar">
+              <div class="tab-switch" role="tablist">
+                <button id="tab-ngpk" class="win-tab active" type="button">nongkrong.ngpk</button>
+                <button id="tab-js" class="win-tab" type="button">Hasil Compile (.js)</button>
+              </div>
+              <span class="lang-tag" id="lang-label">Nexa Source</span>
+            </div>
+
+            <pre id="code-ngpk" class="code-body"><code>aja_diubah tempat = "Warkop Sumringah";
+kiye duit = 25000;
+
+gasken cekStatus(saldo) {
+  mbok (saldo >= 20000) {
+    balikke "Aman pol, gas pesen kopi karo mendoan!";
+  } mbok_maning (saldo >= 10000) {
+    balikke "Cukup nggo es kopi tok, aja kemaruk.";
+  } ya_wis {
+    balikke "Zonk bre, balik bae wis!";
+  }
+}
+
+spill("Lokasi:", tempat);
+spill("Status:", cekStatus(duit));</code></pre>
+
+            <pre id="code-js" class="code-body hidden"><code>const tempat = "Warkop Sumringah";
+let duit = 25000;
+
+function cekStatus(saldo) {
+  if (saldo >= 20000) {
+    return "Aman pol, gas pesen kopi karo mendoan!";
+  } else if (saldo >= 10000) {
+    return "Cukup nggo es kopi tok, aja kemaruk.";
+  } else {
+    return "Zonk bre, balik bae wis!";
+  }
+}
+
+console.log("Lokasi:", tempat);
+console.log("Status:", cekStatus(duit));</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Highlights -->
+    <section class="highlights">
+      <div class="container">
+        <div class="grid-3">
+          <article class="feature-item">
+            <h3>AST-Powered Compiler</h3>
+            <p>
+              Dibangun nganggo Babel AST. Aman sekang bentrok properti objek kaya <code>user.spill</code> utawa teks nang njero tanda kutip.
+            </p>
+          </article>
+
+          <article class="feature-item">
+            <h3>100% Ekosistem Node & Web</h3>
+            <p>
+              Bisa langsung nggunakna pustaka <code>npm</code>, Express, manipulasi DOM browser, nganti skrip otomasi terminal.
+            </p>
+          </article>
+
+          <article class="feature-item">
+            <h3>Pesan Error Nylekit</h3>
+            <p>
+              Kesalahan sintaks lan <em>runtime</em> otomatis diterjemahna maring basa Banyumasan ben gampang dilacak.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Nexa Language (<code>.ngpk</code>) &mdash; Lisensi MIT</span>
+      <div class="footer-links">
+        <a href="https://www.npmjs.com/package/nexa-lang" target="_blank" rel="noreferrer">npm</a>
+        <a href="https://github.com/ucup1127/nexa-lang" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="/docs/">Docs</a>
+        <a href="/playground/">Playground</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="landing.js"></script>
+</body>
+</html>

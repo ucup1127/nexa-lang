@@ -102,8 +102,4 @@ Mendukung *syntax highlighting*, *auto-closing brackets*, *code snippets*, dan i
 
 ## Lisensi
 
-Dirilis di bawah lisensi [MIT](https://www.google.com/search?q=LICENSE).
-
-```
-
-```
+Dirilis di bawah lisensi [MIT](LICENSE).

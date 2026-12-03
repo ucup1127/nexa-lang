@@ -1,6 +1,6 @@
 {
   "name": "nexa-lang",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Bahasa pemrograman modern dengan sintaks Ngapak Gen Z (.ngpk)",
   "main": "dist/index.js",
   "bin": {

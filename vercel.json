@@ -1,8 +1,11 @@
 {
   "buildCommand": "",
   "outputDirectory": ".",
-  "cleanUrls": true,
-  "trailingSlash": false,
+  "trailingSlash": true,
+  "rewrites": [
+    { "source": "/docs", "destination": "/docs/index.html" },
+    { "source": "/playground", "destination": "/playground/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Nexa",
+  "scopeName": "source.nexa",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#keywords" },
+    { "include": "#constants" },
+    { "include": "#functions" },
+    { "include": "#numbers" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.nexa",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.nexa",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.nexa",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.nexa",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.nexa",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.nexa",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.template.nexa",
+          "begin": "`",
+          "end": "`",
+          "patterns": [
+            {
+              "name": "constant.character.escape.nexa",
+              "match": "\\\\."
+            },
+            {
+              "name": "meta.template.expression.nexa",
+              "begin": "\\$\\{",
+              "end": "\\}",
+              "patterns": [
+                { "include": "$self" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.nexa",
+          "match": "\\b(mbok_maning|mbok|ya_wis|muter|selagine|mandeg|gas_terus|balikke|jajal|ketangkep)\\b"
+        },
+        {
+          "name": "storage.type.nexa",
+          "match": "\\b(kiye|aja_diubah|gasken)\\b"
+        },
+        {
+          "name": "keyword.other.async.nexa",
+          "match": "\\b(sambi|enteni)\\b"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.nexa",
+          "match": "\\b(yoi|ora)\\b"
+        },
+        {
+          "name": "constant.language.null.nexa",
+          "match": "\\b(zonk|mbuh)\\b"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "support.function.console.nexa",
+          "match": "\\bspill\\b"
+        },
+        {
+          "name": "entity.name.function.nexa",
+          "match": "\\b([a-zA-Z_$][\\w$]*)\\s*(?=\\()"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.nexa",
+          "match": "\\b\\d+(\\.\\d+)?\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.nexa",
+          "match": "(===|!==|==|!=|<=|>=|&&|\\|\\||\\+\\+|--|\\+=|-=|\\*=|/=|=>|[+\\-*/%=<>!&|])"
+        }
+      ]
+    }
+  }
+}

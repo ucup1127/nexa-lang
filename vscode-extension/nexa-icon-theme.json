@@ -1,0 +1,10 @@
+{
+  "iconDefinitions": {
+    "nexa_file": {
+      "iconPath": "./icons/nexa-file.svg"
+    }
+  },
+  "fileExtensions": {
+    "ngpk": "nexa_file"
+  }
+}

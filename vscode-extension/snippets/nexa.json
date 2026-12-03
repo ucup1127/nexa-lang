@@ -1,0 +1,67 @@
+{
+  "Variabel (kiye)": {
+    "prefix": "kiye",
+    "body": ["kiye ${1:jeneng} = ${2:nilai};"],
+    "description": "Gawe variabel anyar (let)"
+  },
+  "Konstanta (aja_diubah)": {
+    "prefix": "aja",
+    "body": ["aja_diubah ${1:JENENG} = ${2:nilai};"],
+    "description": "Gawe konstanta tetep (const)"
+  },
+  "Percabangan (mbok / ya_wis)": {
+    "prefix": "mbok",
+    "body": [
+      "mbok (${1:kondisi}) {",
+      "\t$0",
+      "} ya_wis {",
+      "\t",
+      "}"
+    ],
+    "description": "Blok percabangan if / else"
+  },
+  "Perulangan For (muter)": {
+    "prefix": "muter",
+    "body": [
+      "muter (kiye ${1:i} = 0; ${1:i} < ${2:10}; ${1:i}++) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Perulangan terhitung (for loop)"
+  },
+  "Perulangan While (selagine)": {
+    "prefix": "selagine",
+    "body": [
+      "selagine (${1:kondisi}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Perulangan berbasis kondisi (while loop)"
+  },
+  "Fungsi (gasken)": {
+    "prefix": "gasken",
+    "body": [
+      "gasken ${1:namaFungsi}(${2:parameter}) {",
+      "\t$0",
+      "\tbalikke ${3:hasil};",
+      "}"
+    ],
+    "description": "Deklarasi fungsi anyar"
+  },
+  "Cetak ke Konsol (spill)": {
+    "prefix": "spill",
+    "body": ["spill(${1:\"Halo bre!\"});"],
+    "description": "Nampilna output nang terminal (console.log)"
+  },
+  "Try Catch (jajal / ketangkep)": {
+    "prefix": "jajal",
+    "body": [
+      "jajal {",
+      "\t$0",
+      "} ketangkep (err) {",
+      "\tspill(\"Waduh error:\", err.message);",
+      "}"
+    ],
+    "description": "Penanganan error try / catch"
+  }
+}

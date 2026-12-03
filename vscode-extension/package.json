@@ -1,0 +1,58 @@
+{
+  "name": "nexa-lang",
+  "displayName": "Nexa (.ngpk) — Bahasa Pemrograman Ngapak",
+  "description": "Syntax highlighting, auto-closing brackets, dan code snippets untuk bahasa pemrograman Nexa (.ngpk).",
+  "version": "0.1.0",
+  "publisher": "ucup1127",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ucup1127/nexa-lang.git"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "nexa",
+        "aliases": [
+          "Nexa",
+          "nexa",
+          "Ngapak"
+        ],
+        "extensions": [
+          ".ngpk"
+        ],
+        "icon": {
+          "light": "./icons/nexa-file.svg",
+          "dark": "./icons/nexa-file.svg"
+        },
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "nexa",
+        "scopeName": "source.nexa",
+        "path": "./syntaxes/nexa.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "nexa",
+        "path": "./snippets/nexa.json"
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "nexa-icons",
+        "label": "Nexa File Icons",
+        "path": "./nexa-icon-theme.json"
+      }
+    ]
+  }
+}

@@ -1,11 +1,17 @@
 {
   "name": "nexa-lang",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Bahasa pemrograman modern dengan sintaks Ngapak Gen Z (.ngpk)",
   "main": "dist/index.js",
   "bin": {
-    "nexa": "./bin/nexa.js"
+    "nexa": "bin/nexa.js",
+    "nexa-lang": "bin/nexa.js"
   },
+  "files": [
+    "bin/",
+    "dist/",
+    "README.md"
+  ],
   "scripts": {
     "build": "tsc",
     "start": "node bin/nexa.js run examples/nongkrong.ngpk"
